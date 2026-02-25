@@ -1,0 +1,24 @@
+﻿@model NDD.Models.TerceiroSetor
+
+<h3>Editar Terceiro Setor</h3>
+
+<form asp-action="EditarTerceiroSetor" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="RazaoSocial"></label>
+        <input asp-for="RazaoSocial" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CNPJ"></label>
+        <input asp-for="CNPJ" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NomeEntidadeSocial"></label>
+        <input asp-for="NomeEntidadeSocial" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>

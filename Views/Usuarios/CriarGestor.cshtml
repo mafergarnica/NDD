@@ -1,0 +1,28 @@
+﻿@model NDD.Models.Gestor
+
+<h3> Cadastrar Gestor </h3>
+<form asp-action="CriarGestor" method="post">
+    <div>
+        <label>Nome</label>
+        <input asp-for="Nome" class="form-control" />
+    </div>
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div>
+        <label asp-for="Senha"></label>
+        <input asp-for="Senha" class="form-control" />
+    </div>
+    <div>
+        <label>Empresa</label>
+        <input asp-for="Empresa" class="form-control" />
+    </div>
+    <div>
+        <label>Cargo</label>
+        <input asp-for="Cargo" class="form-control" />
+    </div>
+    
+    <button type="submit" class="btn btn-primary mt-3">Cadastrar</button>
+
+</form>

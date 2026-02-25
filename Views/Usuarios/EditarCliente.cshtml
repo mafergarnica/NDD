@@ -1,0 +1,32 @@
+﻿@model NDD.Models.Cliente
+
+<h3>Editar Cliente - NDD </h3>
+
+<form asp-action="EditarCliente" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="col-md-6 mb-3">
+        <label asp-for="Nome" class="form-label"></label>
+        <input asp-for="Nome" class="form-control" />
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Email" class="form-label"></label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="Senha" class="form-label"></label>
+        <input asp-for="Senha" class="form-control" />
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="DataNascimento" class="Ex1form-label"></label>
+        <input asp-for="DataNascimento" class="form-control" />
+    </div>
+    <div class="col-md-6 mb-3">
+        <label asp-for="PlanoPagamento" class="form-label">Plano de Pagamento</label>
+        <select asp-for="PlanoPagamento" class="form-select">
+            <option value="Mensal">Mensal</option>
+            <option value="Trimestral">Trimestral</option>
+            <option value="Anual">Anual</option>
+        </select>
+    </div>
+    <input type="submit" class="btn btn-primary" value="Editar Usuário" />
+</form>

@@ -1,0 +1,24 @@
+﻿@model NDD.Models.DocumentoTemporario
+
+<h3>Editar Documento Temporário</h3>
+
+<form asp-action="EditarTemporario" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="NomeArquivo"></label>
+        <input asp-for="NomeArquivo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Responsavel"></label>
+        <input asp-for="Responsavel" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TempoArmazenamento"></label>
+        <input asp-for="TempoArmazenamento" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>

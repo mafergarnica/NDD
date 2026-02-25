@@ -1,0 +1,75 @@
+﻿@model (IEnumerable<NDD.Models.DocumentoTemporario> temporarios, IEnumerable<NDD.Models.DocumentoDefinitivo> definitivos)
+
+<h3>Lista de Documentos Temporários - NDD</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Responsável</th>
+            <th>Tempo (meses)</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model.temporarios)
+        {
+            <tr>
+                <td>@doc.NomeArquivo</td>
+                <td>@doc.Responsavel</td>
+                <td>@doc.TempoArmazenamento</td>
+                <td>
+                    <a asp-action="EditarTemporario"
+                       asp-route-id="@doc.Id"
+                       class="btn btn-sm btn-warning">
+                        Editar
+                    </a>
+
+                    <a asp-action="ApagarTemporario"
+                       asp-route-id="@doc.Id"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Tem certeza que deseja excluir?');">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Lista de Documentos Definitivos - NDD</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Responsável</th>
+            <th>Tipo de Arquivo</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var doc in Model.definitivos)
+        {
+            <tr>
+                <td>@doc.NomeArquivo</td>
+                <td>@doc.Responsavel</td>
+                <td>@doc.TipoArquivo</td>
+                <td>
+                    <a asp-action="EditarDefinitivo"
+                       asp-route-id="@doc.Id"
+                       class="btn btn-sm btn-warning">
+                        Editar
+                    </a>
+
+                    <a asp-action="ApagarDefinitivo"
+                       asp-route-id="@doc.Id"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Tem certeza que deseja excluir?');">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,67 @@
+﻿@model (IEnumerable<NDD.Models.Cliente> clientes, IEnumerable<NDD.Models.Gestor> Gestores)
+
+<h3>Lista de Clientes - NDD</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Plano de Pagamento</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var cliente in Model.clientes)
+        {
+            <tr>
+                <td>@cliente.Nome</td>
+                <td>@cliente.Email</td>
+                <td>@cliente.PlanoPagamento</td>
+                <td>
+                    <a asp-action="EditarCliente" asp-route-id="@cliente.Id" class="btn btn-sm btn-warning">
+                        Editar
+                    </a>
+
+                    <a asp-action="ApagarCliente" asp-route-id="@cliente.Id"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Tem certeza que deseja excluir este cliente?');">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h3>Lista de Gestores - NDD</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var gestor in Model.Gestores)
+        {
+            <tr>
+                <td>@gestor.Nome</td>
+                <td>@gestor.Email</td>
+                <td>
+                    <a asp-action="EditarGestor" asp-route-id="@gestor.Id" class="btn btn-sm btn-warning">
+                        Editar
+                    </a>
+
+                    <a asp-action="ApagarGestor" asp-route-id="@gestor.Id"
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Tem certeza que deseja excluir este gestor?');">
+                        Excluir
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,29 @@
+﻿@model NDD.Models.Empresa
+
+<h3>Editar Empresa</h3>
+
+<form asp-action="EditarEmpresa" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="RazaoSocial"></label>
+        <input asp-for="RazaoSocial" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CNPJ"></label>
+        <input asp-for="CNPJ" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="RamoAtuacao"></label>
+        <input asp-for="RamoAtuacao" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ISS"></label>
+        <input asp-for="ISS" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>

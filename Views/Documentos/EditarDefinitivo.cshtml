@@ -1,0 +1,24 @@
+﻿@model NDD.Models.DocumentoDefinitivo
+
+<h3>Editar Documento Definitivo</h3>
+
+<form asp-action="EditarDefinitivo" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="NomeArquivo"></label>
+        <input asp-for="NomeArquivo" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Responsavel"></label>
+        <input asp-for="Responsavel" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TipoArquivo"></label>
+        <input asp-for="TipoArquivo" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+</form>
